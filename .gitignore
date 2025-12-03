@@ -1,0 +1,4 @@
+#Don't push all folders
+configs
+logs
+scripts
