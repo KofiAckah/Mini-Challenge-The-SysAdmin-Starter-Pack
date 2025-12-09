@@ -1,158 +1,140 @@
-#! /bin/bash
+#!/bin/bash
+
+# Enable strict error checking for production-ready scripts
+set -euo pipefail
+IFS=$'\n\t'
 
 #---Mini-Challenge: The SysAdmin Starter Pack: By Joel Livingstone Kofi Ackah---
 
-echo "######################################################"
-echo "################## Starting Script ###################"
-echo "######################################################"
+# Declare Color Codes
+GREEN='\e[32m'
+RED='\e[31m'
+BLUE='\e[34m'
+BOLD='\e[1m'
+NC='\e[0m'
 
-###
 #--Declare Folder names
-DIR_Logs="logs"
-DIR_Configs="configs"
-DIR_Scripts="scripts"
+DIR_LOGS="logs"
+DIR_CONFIGS="configs"
+DIR_SCRIPTS="scripts"
 
-###
 #--Declare File names
-FILE_syslog="system.log"
-FILE_app_conf="app.conf"
-FILE_backupSH="backup.sh"
+FILE_SYSLOG="system.log"
+FILE_APP_CONF="app.conf"
+FILE_BACKUP_SH="backup.sh"
 
 
-#-Folder Works Here-#
-###
+# ----------------- MAIN EXECUTION -----------------
+echo -e "${BOLD}${BLUE}Starting Environment Setup Script...${NC}\n"
+
+
 #---Check if Folder's exists
-echo "--- Checking for Folders: $DIR_Logs , $DIR_Configs, $DIR_Scripts ---"
-echo # Just to give space for execution
+echo -e "${BOLD}--- Checking for Folders: $DIR_LOGS , $DIR_CONFIGS, $DIR_SCRIPTS ---${NC}\n"
 
-if [ -d "$DIR_Logs" ] && [ -d "$DIR_Configs" ] && [ -d "$DIR_Scripts" ]; then
-# If all folders exists, execute this block
-  echo "All folders already exists" 
-  echo "Skipping Creation..."
+
+# Checking or Creating the Log Folder exist
+echo -e "${BOLD}--- checking if $DIR_LOGS exist ${NC}\n"
+if [ -d $DIR_LOGS ]; then
+  echo -e "${RED} $DIR_LOGS already exitst ${NC}\n"
 else
-  echo "Either one of the folder is not created"
-  echo "Starting creation soon"
-  Start_Folder_Creation=true
-fi
-
-# Start to create folder's
-if [ "$Start_Folder_Creation" = true ]; then
-  
-  echo # Just to give space for execution
-  echo "--- checking if $DIR_Logs exist"
-  if [ -d $DIR_Logs ]; then
-    echo "$DIR_Logs already exitst"
-  else
-    echo "--- Creating Folder For $DIR_Logs"
-    mkdir $DIR_Logs
-    echo "--- Folder $DIR_Logs created successfully"
-  fi
-
-  echo # Just to give space for execution
-  echo "--- checking if $DIR_Configs exist"
-  if [ -d $DIR_Configs ]; then
-    echo "$DIR_Configs already exitst"
-  else
-    echo "--- Creating Folder For $DIR_Configs"
-    mkdir $DIR_Configs
-    echo "--- Folder $DIR_Configs created successfully"
-  fi
-
-  echo # Just to give space for execution
-  echo "--- checking if $DIR_Scripts exist"
-  if [ -d $DIR_Scripts ]; then
-    echo "$DIR_Scripts already exitst"
-  else
-    echo "--- Creating Folder For $DIR_Scripts"
-    mkdir $DIR_Scripts
-    echo "--- Folder $DIR_Scripts created successfully"
-  fi
+  mkdir $DIR_LOGS
+  echo -e "${GREEN}--- Folder $DIR_LOGS created successfully ${NC}\n"
 fi
 
 
-#-File Works Here-#
-###
+# Checking or Creating the Config Folder exist
+echo -e "${BOLD}--- checking if $DIR_CONFIGS exist ${NC}\n"
+if [ -d $DIR_CONFIGS ]; then
+  echo -e "${RED} $DIR_CONFIGS already exitst ${NC}\n"
+else
+  mkdir $DIR_CONFIGS
+  echo -e "${GREEN}--- Folder $DIR_CONFIGS created successfully ${NC}\n"
+fi
+
+
+# Checking or Creating the Script Folder exist
+echo -e "${BOLD}--- checking if $DIR_SCRIPTS exist ${NC}\n"
+if [ -d $DIR_SCRIPTS ]; then
+  echo -e "${RED}$DIR_SCRIPTS already exitst ${NC}\n"
+else
+  mkdir $DIR_SCRIPTS
+  echo -e "${GREEN}--- Folder $DIR_SCRIPTS created successfully ${NC}\n"
+fi
+
+
+
+
 #---Check if File's exists
-echo "--- Checking for Folders: $FILE_syslog , $FILE_app_conf, $FILE_backupSH ---"
-echo # Just to give space for execution
+echo -e "${BOLD}--- Checking for Folders: $FILE_SYSLOG , $FILE_APP_CONF, $FILE_BACKUP_SH ---${NC}\n"
 
-if [ -f "$DIR_Logs/$FILE_syslog" ] && [ -f "$DIR_Configs/$FILE_app_conf" ] && [ -f "$DIR_Scripts/$FILE_backupSH" ]; then
-  echo "All three files exist"
-  echo "Skiping Creation"
-  echo 
+
+# Check if system.log file exist
+echo -e "${BOLD}--- checking if $FILE_SYSLOG exist ${NC}\n"
+if [ -f "$DIR_LOGS/$FILE_SYSLOG" ]; then
+  echo -e "${RED} $FILE_SYSLOG already exitst ${NC}\n"
 else
-  echo "Either one of the file is not created"
-  echo "Starting creation soon"
-  Start_File_Creation=true
+  touch $DIR_LOGS/$FILE_SYSLOG
+  echo -e "${RED}--- File $FILE_SYSLOG created successfully ${NC}\n"
 fi
 
-# Start to create files's
-if [ "$Start_File_Creation" = true ]; then
 
-  echo # Just to give space for execution
-  echo "--- checking if $FILE_syslog exist"
-  if [ -f "$DIR_Logs/$FILE_syslog" ]; then
-    echo "$FILE_syslog already exitst"
-  else
-    echo "--- Creating Folder For $FILE_syslog"
-    touch $DIR_Logs/$FILE_syslog
-    echo "--- File $FILE_syslog created successfully"
-  fi
-
-  echo # Just to give space for execution
-  echo "--- checking if $FILE_app_conf exist"
-  if [ -f "$DIR_Configs/$FILE_app_conf" ]; then
-    echo "$FILE_app_conf already exitst"
-  else
-    echo "--- Creating Folder For $FILE_app_conf"
-    touch $DIR_Configs/$FILE_app_conf
-    echo "--- File $FILE_app_conf created successfully"
-  fi
-
-  echo # Just to give space for execution
-  echo "--- checking if $FILE_backupSH exist"
-  if [ -f "$DIR_Scripts/$FILE_backupSH" ]; then
-    echo "$FILE_backupSH already exitst"
-  else
-    echo "--- Creating Folder For $FILE_backupSH"
-    touch $DIR_Scripts/$FILE_backupSH
-    echo "--- File $FILE_backupSH created successfully"
-  fi
+# Check if app.conf file exist
+echo "${BOLD}--- checking if $FILE_APP_CONF exist ${NC}\n"
+if [ -f "$DIR_CONFIGS/$FILE_APP_CONF" ]; then
+  echo "${RED} $FILE_APP_CONF already exitst ${NC}\n"
+else
+  touch $DIR_CONFIGS/$FILE_APP_CONF
+  echo "${GREEN}--- File $FILE_APP_CONF created successfully ${NC}\n"
 fi
 
-echo
-echo "######################################################"
-echo "########## Done creating Files and Folders ###########"
-echo "######################################################"
+
+# Check if backup.sh file exist
+echo "${BOLD}--- checking if $FILE_BACKUP_SH exist ${NC}\n"
+if [ -f "$DIR_SCRIPTS/$FILE_BACKUP_SH" ]; then
+  echo "${RED} $FILE_BACKUP_SH already exitst ${NC}\n"
+else
+  touch $DIR_SCRIPTS/$FILE_BACKUP_SH
+  echo "${GREEN}--- File $FILE_BACKUP_SH created successfully ${NC}\n"
+fi
+
+echo -e "${GREEN}Done creating Files and Folders ${NC}\n"
+
+
+#Add a sample content as per task 3
+echo "Sample log content" > logs/system.log
+echo "app_name=DevOpsApp" > configs/app.conf
+echo '#!/bin/bash' > scripts/backup.sh
+echo 'echo "Backup script running..."' >> scripts/backup.sh
+echo -e "${GREEN}Content added to all files.${NC}\n"
 
 
 #Changing Permissions on files
-echo
-echo "--- Start changing permissions on all three files"
-echo
+echo -e "${BOLD}--- Applying Permissions ---${NC}\n"
 
-echo "Changing permissions on $FILE_syslog"
-chmod 644 $DIR_Logs/$FILE_syslog
-echo "--Permission changed"
-echo "Checking permissions on $FILE_syslog"
-echo "---------------------------------------"
-ls -al $DIR_Logs/$FILE_syslog
+# Permissions based on expected output (rw-r--r--) to system.log 
+chmod 644 $DIR_LOGS/$FILE_SYSLOG
+echo -e "Applied ${BLUE}644 (rw-r--r--)${NC} to logs/system.log"
 
-echo "Changing permissions on $FILE_app_conf"
-chmod 644 $DIR_Configs/$FILE_app_conf
-echo "--Permission changed"
-echo "Checking permissions on $FILE_app_conf"
-echo "---------------------------------------"
-ls -al $DIR_Configs/$FILE_app_conf
+# Permissions based on expected output (r--r--r--) to app.conf
+chmod 444 $DIR_CONFIGS/$FILE_APP_CONF
+echo -e "Applied ${BLUE}444 (r--r--r--)${NC} to configs/app.conf"
 
-echo "Changing permissions on $FILE_backupSH"
-chmod 644 $DIR_Scripts/$FILE_backupSH
-echo "--Permission changed"
-echo "Checking permissions on $FILE_backupSH"
-echo "---------------------------------------"
-ls -al $DIR_Scripts/$FILE_backupSH
+# Permissions based on expected output (rwxr-xr-x) to backup.sh
+chmod 755 $DIR_SCRIPTS/$FILE_BACKUP_SH
+echo -e "Applied ${BLUE}755 (rwxr-xr-x)${NC} to scripts/backup.sh \n"
 
-echo 
-echo "######################################################"
-echo "############# Script execution complete ##############"
-echo "######################################################"
+
+echo -e "\n${BOLD}Directory Structure (tree):${NC}"
+# Use 'tree' for professional output, fall back to simple 'ls' if not installed
+if command -v tree &> /dev/null; then
+    tree .
+else
+    echo "Warning: 'tree' command not found. Install it for better output (e.g., sudo apt install tree)."
+    ls -F
+fi
+
+# Display the final permissions (Task 5)
+echo -e "\n${BOLD}Detailed Permissions (ls -l):${NC}"
+ls -l logs configs scripts
+
+echo -e "\n${BOLD}${GREEN}Script execution successfully completed!${NC}"
