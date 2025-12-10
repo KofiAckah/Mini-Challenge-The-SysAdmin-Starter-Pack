@@ -50,8 +50,19 @@ The script will print a detailed output showing which items were created and the
 
 ***
 
-## 📸 Proof of Execution (Screenshot Guide)
+## 📸 Proof of Execution
 
-To document the functionality, capture the **full terminal output** from the script's execution. Ensure the screenshot includes the execution command and the final verification details.
+The following screenshots document the script's execution process and the final state of the created environment.
 
-**Key Output to Capture:** The section that displays the final state, including the visual directory structure (`tree`) and the detailed permission list (`ls -l`), confirming all steps completed successfully.
+### 1. Script Execution and File Creation
+
+This image shows the execution command, the initial setup process, and the successful creation of all necessary files and directories.
+
+![Screenshot of the script starting, checking for folders and files, and successfully creating them.](./assets/Screenshot%20from%202025-12-10%2011-15-11.png)
+
+
+### 2. Final Structure and Permission Verification
+
+This image verifies the final permissions applied to the files, displays the visual directory structure (`tree`), and confirms the exact Unix permissions (`ls -l`) as required.
+
+![Screenshot of the final output showing applied permissions, the tree structure, and detailed ls -l permissions.](./assets/Screenshot%20from%202025-12-10%2011-15-44.png)
