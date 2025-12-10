@@ -58,11 +58,18 @@ The following screenshots document the script's execution process and the final 
 
 This image shows the execution command, the initial setup process, and the successful creation of all necessary files and directories.
 
-![Screenshot of the script starting, checking for folders and files, and successfully creating them.](./assets/Screenshot%20from%202025-12-10%2011-15-11.png)
+![Screenshot of the script starting, checking for folders and files, and successfully creating them.](./assets/Screenshot%20from%202025-12-10%2016-29-57.png)
 
 
 ### 2. Final Structure and Permission Verification
 
 This image verifies the final permissions applied to the files, displays the visual directory structure (`tree`), and confirms the exact Unix permissions (`ls -l`) as required.
 
-![Screenshot of the final output showing applied permissions, the tree structure, and detailed ls -l permissions.](./assets/Screenshot%20from%202025-12-10%2011-15-44.png)
+![Screenshot of the final output showing applied permissions, the tree structure, and detailed ls -l permissions.](./assets/Screenshot%20from%202025-12-10%2016-30-12.png)
+
+
+### 3. Full Structure
+
+This image shows the execution command of the whole process. The successful creation of all necessary files and directories. And final permissions applied to the files, displays the visual directory structure (`tree`), and confirms the exact Unix permissions (`ls -l`) as required.
+
+![Screenshot of the final output showing applied permissions, the tree structure, and detailed ls -l permissions.](./assets/Screenshot%20from%202025-12-10%2016-29-25.png)
